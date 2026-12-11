@@ -16,6 +16,7 @@ h1{margin:0;font-size:32px;letter-spacing:-.5px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .stat .label{font-size:12px;color:#8a8478}.stat .value{font-size:28px;font-weight:700;margin-top:6px}
+#s-temp{font-size:36px;color:#3d6fb6}
 .main{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-bottom:20px}
 h2{margin:0 0 12px;font-size:17px}
 #trend{width:100%;height:160px}
@@ -50,6 +51,8 @@ button.alt{background:#e8e2d4;color:#4a463e}button:hover{opacity:.88}
 </div>
 <script>
 const temps=[];
+function icon(c){return c.includes('눈')?'❄️':c.includes('비')||c.includes('빗방울')||c.includes('소나기')?'🌧️':
+ c.includes('흐림')?'☁️':c.includes('구름')?'⛅':c.includes('안개')?'🌫️':c.includes('뇌우')?'⛈️':'☀️'}
 function log(msg){const l=document.getElementById('log'),d=document.createElement('div');
  const t=document.createElement('span');t.className='t';t.textContent='['+new Date().toLocaleTimeString()+'] ';
  d.appendChild(t);d.appendChild(document.createTextNode(msg));l.appendChild(d);l.scrollTop=l.scrollHeight}
@@ -65,7 +68,7 @@ async function loadHistory(){
 async function syncData(){log('날씨 데이터 동기화 요청...');
  try{const w=await (await fetch('/api/weather')).json();
   document.getElementById('s-temp').textContent=w.temperature+'°C';
-  document.getElementById('s-cond').textContent=w.condition;
+  document.getElementById('s-cond').textContent=icon(w.condition)+' '+w.condition;
   document.getElementById('s-hum').textContent=(w.humidity??'--')+'%';
   document.getElementById('s-wind').textContent=(w.wind??'--')+' m/s';
   document.getElementById('meta').textContent='출처: '+w.source+' · 갱신 '+w.updated_at;
